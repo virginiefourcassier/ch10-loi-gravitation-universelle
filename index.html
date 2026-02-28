@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loi de gravitation universelle</title>
+
+<style>
+html,body{height:100%;margin:0}
+body{
+  display:flex;align-items:center;justify-content:center;
+  background:#e9eef5;font-family:Arial, sans-serif;
+}
+.stage{
+  width:550px;height:400px;
+  background:#6699cc;
+  border-radius:12px;
+  box-shadow:0 14px 30px rgba(0,0,0,.25);
+  overflow:hidden;
+}
+</style>
+
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+
+<body>
+<div class="stage" id="stage"></div>
+
+<script>
+(function(){
+  const ruffle = window.RufflePlayer?.newest();
+  const stage = document.getElementById("stage");
+
+  if(!ruffle){
+    stage.innerHTML = "<div style='color:white;padding:20px'>Ruffle indisponible.</div>";
+    return;
+  }
+
+  const player = ruffle.createPlayer();
+  player.style.width = "550px";
+  player.style.height = "400px";
+  stage.appendChild(player);
+
+  player.load({ url: "loi-gravitation-universelle.swf" });
+})();
+</script>
+
+</body>
+</html>
